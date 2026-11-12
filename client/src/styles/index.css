@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #FAF7F2;
+    color: #1F1D1D;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Luxury Glassmorphism & Micro-Interactions */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-card-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(158, 103, 94, 0.15);
+  border-color: rgba(212, 165, 154, 0.5);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4A59A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9E675E;
+}
+
+/* Before / After Slider range handle styling */
+input[type=range].slider-input {
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+input[type=range].slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  background: #FAF7F2;
+  border: 2px solid #D4A59A;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  cursor: ew-resize;
+  margin-top: -14px;
+}
+
+input[type=range].slider-input::-moz-range-thumb {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  background: #FAF7F2;
+  border: 2px solid #D4A59A;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  cursor: ew-resize;
+}

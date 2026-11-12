@@ -1,0 +1,16 @@
+{
+  "name": "norea-cosmetics",
+  "version": "1.0.0",
+  "description": "Luxury MERN E-Commerce Web Application for NORYAE / Norea Cosmetics",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "client": "npm run dev --prefix client",
+    "server": "npm run dev --prefix server",
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+    "build": "npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
