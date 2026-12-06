@@ -1,134 +1,128 @@
-import React, { useState } from 'react';
-import { INGREDIENTS } from '../data/mockData';
-import { ChevronDown, ChevronUp, Sparkles, Dna, Leaf, Shield, Award } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Shield, Sparkles, Leaf, Droplets, Layers, CheckCircle2 } from 'lucide-react';
+import { PRODUCT_DATA } from '../data/mockData';
+
+const ICON_MAP = {
+  ceramides: Shield,
+  niacinamide: Sparkles,
+  oat: Leaf,
+  panthenol: Droplets,
+  humectants: Layers,
+};
 
 export default function IngredientLibrary() {
-  const [expandedId, setExpandedId] = useState('ing_01'); // First one expanded by default
-
-  const toggleExpand = (id) => {
-    setExpandedId((prev) => (prev === id ? null : id));
-  };
-
-  const getIcon = (idx) => {
-    switch (idx) {
-      case 0:
-        return <Sparkles className="w-5 h-5 text-amber-500" />;
-      case 1:
-        return <Shield className="w-5 h-5 text-emerald-600" />;
-      case 2:
-        return <Dna className="w-5 h-5 text-indigo-600" />;
-      default:
-        return <Leaf className="w-5 h-5 text-rose-500" />;
-    }
-  };
+  const [activeTile, setActiveTile] = useState('ceramides');
 
   return (
-    <section id="ingredients" className="py-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-        <div className="inline-flex items-center gap-2 text-dustyRose-500 text-[11px] uppercase tracking-[0.25em] font-semibold">
-          <Dna className="w-3.5 h-3.5" />
-          <span>Molecular Bio-Actives</span>
-        </div>
-        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal-900 tracking-tight">
-          The Clean Active Library
+    <section id="formula" className="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div className="max-w-2xl mb-10 sm:mb-14">
+        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#8C6239]">
+          THE BARRIER-BALANCING COMPLEX
+        </span>
+        <h2 className="font-serif text-3xl sm:text-4xl text-[#241814] mt-2 leading-tight">
+          5 clinically loved actives. Zero filler fluff.
         </h2>
-        <p className="text-sm text-charcoal-600 leading-relaxed font-light">
-          We extract high-potency molecules at clinical efficacy levels, free of synthetic fillers, silicones, and artificial fragrance.
-          Explore the 4 core pillars powering our formulations.
+        <p className="text-xs sm:text-sm text-[#5C4942] mt-3 leading-relaxed">
+          Tap any Bento card below to inspect how each ingredient in{' '}
+          <span className="font-semibold text-[#241814]">noryāe Barrier Balance Cleanser</span>{' '}
+          protects and hydrates your skin barrier during cleansing.
         </p>
       </div>
 
-      {/* 4 Expandable Glass Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {INGREDIENTS.map((ing, idx) => {
-          const isExpanded = expandedId === ing.id;
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        {PRODUCT_DATA.bentoIngredients.map((item) => {
+          const IconComponent = ICON_MAP[item.id] || Sparkles;
+          const isSelected = activeTile === item.id;
+
+          const colSpanClass =
+            item.size === 'large'
+              ? 'md:col-span-7'
+              : item.size === 'medium'
+              ? 'md:col-span-5'
+              : 'md:col-span-6';
 
           return (
-            <div
-              key={ing.id}
-              className={`glass-panel rounded-3xl border transition-all duration-500 overflow-hidden ${
-                isExpanded
-                  ? 'border-dustyRose-300 shadow-luxury-lg bg-white/90'
-                  : 'border-cream-300/70 hover:border-dustyRose-200 bg-white/60'
+            <motion.div
+              key={item.id}
+              layout
+              onClick={() => setActiveTile(item.id)}
+              onMouseEnter={() => setActiveTile(item.id)}
+              whileHover={{ y: -3 }}
+              className={`${colSpanClass} cursor-pointer rounded-[1.75rem] p-6 sm:p-7 transition-all duration-300 border relative overflow-hidden ${
+                isSelected
+                  ? 'bg-[#241814] text-[#FAF3EE] border-[#C69C2E]/60 shadow-[0_20px_45px_rgba(36,24,20,0.16)]'
+                  : 'bg-white/75 hover:bg-white text-[#241814] border-[#241814]/10 shadow-sm'
               }`}
             >
-              {/* Header trigger */}
-              <button
-                onClick={() => toggleExpand(ing.id)}
-                className="w-full p-6 sm:p-7 text-left flex items-start justify-between gap-4 focus:outline-none"
-                aria-expanded={isExpanded}
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full ${
+                    isSelected
+                      ? 'bg-[#C69C2E]/20 text-[#E8C872]'
+                      : 'bg-[#F4E4D8] text-[#6B5850]'
+                  }`}
+                >
+                  {item.tag}
+                </span>
+
+                <div
+                  className={`w-10 h-10 rounded-2xl flex items-center justify-center ${
+                    isSelected
+                      ? 'bg-[#C69C2E]/20 text-[#E8C872]'
+                      : 'bg-[#FAF3EE] text-[#8C6239]'
+                  }`}
+                >
+                  <IconComponent className="w-5 h-5" />
+                </div>
+              </div>
+
+              <h3 className="font-serif text-xl sm:text-2xl leading-snug">{item.title}</h3>
+              <p
+                className={`text-xs font-medium mt-0.5 ${
+                  isSelected ? 'text-[#E8C872]' : 'text-[#8C6239]'
+                }`}
               >
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-cream-100 flex items-center justify-center flex-shrink-0 shadow-inner">
-                    {getIcon(idx)}
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-dustyRose-500 font-bold block mb-1">
-                      {ing.badge}
-                    </span>
-                    <h3 className="font-serif text-xl sm:text-2xl text-charcoal-900">
-                      {ing.name}
-                    </h3>
-                    <p className="text-xs font-serif italic text-charcoal-400 mt-0.5">
-                      {ing.latinName}
-                    </p>
-                  </div>
-                </div>
+                {item.subTitle}
+              </p>
 
-                <div className="w-8 h-8 rounded-full border border-cream-300 flex items-center justify-center text-charcoal-500 hover:text-charcoal-900">
-                  {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                </div>
-              </button>
+              <p
+                className={`text-sm font-medium mt-4 leading-relaxed ${
+                  isSelected ? 'text-white' : 'text-[#241814]'
+                }`}
+              >
+                {item.shortEffect}
+              </p>
 
-              {/* Expandable Body */}
-              {isExpanded && (
-                <div className="px-6 sm:px-7 pb-7 pt-1 border-t border-cream-200/80 space-y-4 text-xs sm:text-sm animate-fadeIn">
-                  <div className="grid grid-cols-2 gap-3 text-xs bg-cream-50/80 p-3.5 rounded-2xl border border-cream-200">
-                    <div>
-                      <span className="text-[10px] uppercase tracking-wider text-charcoal-400 font-semibold block">Origin</span>
-                      <span className="font-medium text-charcoal-800">{ing.origin}</span>
-                    </div>
-                    <div>
-                      <span className="text-[10px] uppercase tracking-wider text-charcoal-400 font-semibold block">Primary Function</span>
-                      <span className="font-medium text-charcoal-800">{ing.role}</span>
-                    </div>
-                  </div>
-
-                  <p className="text-charcoal-600 leading-relaxed font-light">
-                    {ing.overview}
-                  </p>
-
-                  <div className="space-y-2 pt-1">
-                    <span className="text-[11px] uppercase tracking-wider font-semibold text-charcoal-800 block">
-                      Validated Clinical Benefits:
-                    </span>
-                    <ul className="space-y-1.5 text-xs text-charcoal-600">
-                      {ing.benefits.map((b, i) => (
-                        <li key={i} className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-dustyRose-400 flex-shrink-0" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-3 border-t border-cream-200 flex items-center justify-between text-xs">
-                    <span className="text-charcoal-500">
-                      Featured in: <strong className="text-charcoal-900">{ing.featuredIn}</strong>
-                    </span>
-                    <a
-                      href="#bestsellers"
-                      className="text-dustyRose-600 hover:text-dustyRose-700 font-semibold underline"
-                    >
-                      View Formulation
-                    </a>
-                  </div>
-                </div>
-              )}
-            </div>
+              <div
+                className={`mt-3 pt-3 border-t text-xs leading-relaxed ${
+                  isSelected
+                    ? 'border-white/15 text-[#E5D7CE]'
+                    : 'border-[#241814]/10 text-[#6B5850]'
+                }`}
+              >
+                {item.deepScience}
+              </div>
+            </motion.div>
           );
         })}
+
+        <div className="md:col-span-12 rounded-[1.75rem] bg-[#F4E4D8]/85 border border-[#C69C2E]/25 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#241814]">
+            Clean Barrier Promise:
+          </span>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            {PRODUCT_DATA.cleanBadges.map((badge) => (
+              <span
+                key={badge}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 text-[#241814] text-xs font-medium border border-[#241814]/10"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#C69C2E]" />
+                {badge}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

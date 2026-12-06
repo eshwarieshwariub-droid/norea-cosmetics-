@@ -1,147 +1,227 @@
-import React from 'react';
-import { useCart } from '../context/CartContext';
-import { PRODUCTS } from '../data/mockData';
-import { Sparkles, ArrowRight, Star, ShieldCheck, Heart } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Sparkles,
+  ArrowUpRight,
+  ShieldCheck,
+  Droplets,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
+import { PRODUCT_DATA } from '../data/mockData';
+
+const HERO_VIEWS = [
+  {
+    id: 'bottle',
+    label: 'Bottle',
+    src: PRODUCT_DATA.images.bottle,
+    alt: 'noryāe Barrier Balance Cleanser 120ml Bottle',
+    fit: 'object-cover object-center',
+  },
+  {
+    id: 'frontpack',
+    label: 'Front Box',
+    src: PRODUCT_DATA.images.frontpack2,
+    alt: 'noryāe Barrier Balance Cleanser Front Box Packaging',
+    fit: 'object-contain p-3',
+  },
+  {
+    id: 'backpack',
+    label: 'Back & INCI',
+    src: PRODUCT_DATA.images.info,
+    alt: 'noryāe Barrier Balance Cleanser Back Box Packaging & Ingredients',
+    fit: 'object-contain p-3',
+  },
+  {
+    id: 'sidepack',
+    label: 'Side 1',
+    src: PRODUCT_DATA.images.sidepack,
+    alt: 'noryāe Barrier Balance Cleanser Side Box Packaging',
+    fit: 'object-contain p-3',
+  },
+  {
+    id: 'sidepack2',
+    label: 'Side 2',
+    src: PRODUCT_DATA.images.frontpack,
+    alt: 'noryāe Barrier Balance Cleanser Side Box Packaging 2',
+    fit: 'object-contain p-3',
+  },
+];
 
 export default function Hero() {
-  const { addToCart } = useCart();
-  const heroProduct = PRODUCTS[0]; // Rose Gold Radiance Elixir
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeView = HERO_VIEWS[activeIndex];
+
+  const prevView = () =>
+    setActiveIndex((prev) => (prev - 1 + HERO_VIEWS.length) % HERO_VIEWS.length);
+  const nextView = () =>
+    setActiveIndex((prev) => (prev + 1) % HERO_VIEWS.length);
 
   return (
-    <section className="relative overflow-hidden pt-8 pb-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#FAF7F2] via-cream-50 to-[#FAF7F2]">
-      {/* Decorative ambient gradients */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-dustyRose-200/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -top-20 right-10 w-80 h-80 bg-champagne-300/15 rounded-full blur-2xl pointer-events-none" />
+    <section className="relative pt-10 pb-20 sm:pt-14 sm:pb-28 overflow-hidden">
+      {/* FOREGROUND HERO CONTENT */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        {/* Left Frosted Glass Editorial Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="lg:col-span-6 space-y-6 text-center lg:text-left rounded-[2rem] p-6 sm:p-8 bg-[#FAF3EE]/75 backdrop-blur-xl border border-white/80 shadow-[0_16px_40px_rgba(36,24,20,0.06)]"
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#C69C2E]/30 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#5C4942]">
+            <Sparkles className="w-3.5 h-3.5 text-[#C69C2E]" />
+            <span>
+              New Launch • {PRODUCT_DATA.ph} • {PRODUCT_DATA.skinSuitability}
+            </span>
+          </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Left Column: Editorial Headline & Copy */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-200/80 border border-cream-300 text-charcoal-700 text-[11px] uppercase tracking-[0.22em] font-medium backdrop-blur-sm">
-              <Sparkles className="w-3.5 h-3.5 text-dustyRose-400" />
-              <span>Haute Dermatological Botanicals</span>
-            </div>
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] tracking-tight text-[#241814]">
+            Cleanse without the{' '}
+            <span className="italic text-[#8C6239]">tight-skin</span> tax.
+          </h1>
 
-            {/* Title */}
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal-900 tracking-tight leading-[1.1] font-normal">
-              Cellular Luminescence, <br />
-              <span className="italic font-display text-dustyRose-500 font-light">
-                Botanical Precision.
-              </span>
-            </h1>
+          <p className="text-sm sm:text-base text-[#5C4942] leading-relaxed">
+            Meet the{' '}
+            <strong className="font-semibold text-[#241814]">
+              {PRODUCT_DATA.name}
+            </strong>
+            —a cushiony hydrating gel powered by{' '}
+            <strong className="font-semibold text-[#241814]">
+              Oat Extract
+            </strong>
+            ,{' '}
+            <strong className="font-semibold text-[#241814]">
+              Niacinamide
+            </strong>
+            , and{' '}
+            <strong className="font-semibold text-[#241814]">
+              5 Essential Ceramides
+            </strong>{' '}
+            to protect every complexion from wash one.
+          </p>
 
-            {/* Description */}
-            <p className="text-sm sm:text-base text-charcoal-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
-              Crafted in limited seasonal batches with active 24-karat bio-gold, quad-ceramides,
-              and wild-harvested Damask rose. Engineered to reconstruct depleted skin barriers and impart an ethereal, lit-from-within glass glow.
-            </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+            <a
+              href={PRODUCT_DATA.amazonUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#241814] hover:bg-[#3B2820] text-[#FAF3EE] px-7 py-3.5 text-xs sm:text-sm font-semibold tracking-wide shadow-lg transition-all hover:scale-[1.02]"
+            >
+              <span>Shop Official Launch on Amazon</span>
+              <ArrowUpRight className="w-4 h-4 text-[#E8C872]" />
+            </a>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-              <a
-                href="#routine"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-charcoal-900 text-cream-100 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-dustyRose-500 transition-all duration-300 shadow-luxury hover:shadow-luxury-lg flex items-center justify-center gap-2 group"
-              >
-                <span>Curate Your Regimen</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="#bestsellers"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/80 border border-cream-300 text-charcoal-800 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-cream-100 hover:border-dustyRose-300 transition-all duration-300 flex items-center justify-center"
-              >
-                Explore Catalog
-              </a>
-            </div>
+            <a
+              href="#formula"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/90 hover:bg-white border border-[#241814]/15 text-[#241814] px-6 py-3.5 text-xs sm:text-sm font-medium transition-all"
+            >
+              <span>Explore Barrier Science</span>
+            </a>
+          </div>
 
-            {/* Trust Badges Pills */}
-            <div className="pt-8 border-t border-cream-200/80 grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {[
-                { title: '100% Bio-Active', sub: 'Cold-pressed nectars' },
-                { title: 'Derm Validated', sub: 'Zero harsh parabens' },
-                { title: '24K Bio-Gold', sub: 'Cellular absorption' },
-                { title: 'Free Express Delivery', sub: 'On orders over ₹2,500' },
-              ].map((badge, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white/60 backdrop-blur-sm border border-cream-300/60 rounded-xl p-2.5 text-center shadow-xs"
+          <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-[#6B5850]">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-[#C69C2E]" />
+              5 Ceramides Complex
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Droplets className="w-4 h-4 text-[#C69C2E]" />
+              {PRODUCT_DATA.volume} • {PRODUCT_DATA.price}
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Right Product Bottle & Real Box Showcase Card */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="lg:col-span-6 relative flex flex-col items-center"
+        >
+          <div className="relative w-full max-w-md">
+            <div className="relative rounded-[2.25rem] p-3 bg-white/80 backdrop-blur-xl border border-white/90 shadow-[0_24px_60px_rgba(36,24,20,0.12)] space-y-2.5">
+              {/* Image Frame */}
+              <div className="rounded-[1.75rem] overflow-hidden bg-[#FAF3EE] aspect-[4/5] relative flex items-center justify-center">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeView.id}
+                    src={activeView.src}
+                    alt={activeView.alt}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.28 }}
+                    className={`w-full h-full ${activeView.fit} hover:scale-105 transition-transform duration-700`}
+                  />
+                </AnimatePresence>
+
+                {/* Prev / Next Arrows for Easy Mobile & Desktop Browsing */}
+                <button
+                  type="button"
+                  onClick={prevView}
+                  aria-label="Previous packaging view"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-white/85 hover:bg-white text-[#241814] border border-[#241814]/10 shadow-md"
                 >
-                  <p className="text-[11px] font-semibold text-charcoal-800 uppercase tracking-wider">{badge.title}</p>
-                  <p className="text-[9px] text-charcoal-500">{badge.sub}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextView}
+                  aria-label="Next packaging view"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-white/85 hover:bg-white text-[#241814] border border-[#241814]/10 shadow-md"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
 
-          {/* Right Column: Hero Showcase Card with Live Interactive Micro-Card */}
-          <div className="lg:col-span-5 relative flex justify-center">
-            <div className="relative w-full max-w-md">
-              {/* Product Art Frame */}
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/80 bg-cream-100 group">
-                <img
-                  src={heroProduct.image}
-                  alt={heroProduct.name}
-                  className="w-full h-[450px] sm:h-[520px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                />
-                
-                {/* Subtle vignette gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/70 via-charcoal-900/10 to-transparent" />
-
-                {/* Badge top right */}
-                <div className="absolute top-4 right-4 bg-charcoal-900/80 backdrop-blur-md text-champagne-300 text-[10px] uppercase tracking-[0.25em] font-bold px-3 py-1 rounded-full border border-champagne-400/30">
-                  Iconic Masterpiece
-                </div>
-
-                {/* Overlaid Product Details & Quick Add */}
-                <div className="absolute bottom-0 inset-x-0 p-6 text-white space-y-2">
-                  <div className="flex items-center gap-1.5 text-champagne-300 text-xs">
-                    <div className="flex">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-champagne-400 text-champagne-400" />
-                      ))}
-                    </div>
-                    <span className="font-semibold text-white ml-1">4.9 / 5.0</span>
-                    <span className="text-white/60 text-[11px]">(342 Reviews)</span>
-                  </div>
-
-                  <h3 className="font-serif text-2xl text-cream-50 leading-snug">
-                    {heroProduct.name}
-                  </h3>
-                  <p className="text-xs text-cream-200 line-clamp-1">
-                    {heroProduct.subtitle}
-                  </p>
-
-                  <div className="flex items-center justify-between pt-2">
-                    <div className="text-cream-50">
-                      <span className="text-xl font-bold font-serif">₹{heroProduct.price.toLocaleString('en-IN')}</span>
-                      <span className="text-xs text-white/50 line-through ml-2">₹{heroProduct.originalPrice.toLocaleString('en-IN')}</span>
-                    </div>
-
+              {/* Mobile-Friendly Scrollable Pill Bar Docked Below Image */}
+              <div className="flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto px-1.5 py-1.5 rounded-2xl bg-[#241814] text-[#FAF3EE]">
+                {HERO_VIEWS.map((view, idx) => {
+                  const isActive = activeIndex === idx;
+                  return (
                     <button
-                      onClick={() => addToCart(heroProduct)}
-                      className="px-5 py-2.5 rounded-full bg-white text-charcoal-900 font-semibold text-xs uppercase tracking-wider hover:bg-dustyRose-300 transition-colors shadow-lg"
+                      key={view.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      className={`px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all ${
+                        isActive
+                          ? 'bg-[#FAF3EE] text-[#241814] shadow-sm'
+                          : 'text-[#FAF3EE]/80 hover:text-white'
+                      }`}
                     >
-                      Quick Acquire
+                      {view.label}
                     </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Award Chip */}
-              <div className="absolute -bottom-5 -left-4 sm:-left-6 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-cream-300 shadow-xl flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-dustyRose-100 flex items-center justify-center text-dustyRose-600">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase tracking-widest text-charcoal-400 font-bold">Vogue Prix de Beauté</p>
-                  <p className="font-serif text-sm font-semibold text-charcoal-900">Best Serum of 2026</p>
-                </div>
+                  );
+                })}
               </div>
             </div>
-          </div>
 
-        </div>
+            {/* Floating Active Badges (Desktop Only so Mobile Never Clips) */}
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="hidden sm:block absolute -left-6 top-8 px-4 py-2.5 rounded-2xl bg-white/90 backdrop-blur-xl border border-[#241814]/10 shadow-lg z-20"
+            >
+              <p className="text-[10px] uppercase tracking-widest text-[#8C6239] font-bold">
+                Soothing Active
+              </p>
+              <p className="text-xs font-semibold text-[#241814]">
+                Oat Extract + Panthenol
+              </p>
+            </motion.div>
+
+            <motion.div
+              animate={{ y: [0, 6, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="hidden sm:block absolute -right-6 bottom-20 px-4 py-2.5 rounded-2xl bg-[#241814]/95 backdrop-blur-xl text-[#FAF3EE] border border-[#C69C2E]/40 shadow-xl z-20"
+            >
+              <p className="text-[10px] uppercase tracking-widest text-[#E8C872] font-bold">
+                Skin-Identical Shield
+              </p>
+              <p className="text-xs font-medium">Niacinamide + 5 Ceramides</p>
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
