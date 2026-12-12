@@ -1,0 +1,245 @@
+/* client/src/components/Footer.css */
+.norie-footer {
+  background-color: #080a09;
+  color: #f7f5ef;
+  border-top: 1px solid rgba(78, 203, 165, 0.22);
+  margin-top: 3rem;
+}
+
+.norie-footer-inner {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+/* Top Newsletter Band */
+.norie-footer-newsletter {
+  border-radius: 1.5rem;
+  background: linear-gradient(155deg, #101513 0%, #0b0e0d 100%);
+  border: 1px solid rgba(78, 203, 165, 0.25);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .norie-footer-newsletter {
+    padding: 2.5rem 3rem;
+  }
+}
+
+.norie-footer-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #4ecba5;
+  margin-bottom: 0.5rem;
+}
+
+.norie-footer-nl-title {
+  font-family: Georgia, serif;
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  color: #f7f5ef;
+  line-height: 1.2;
+}
+
+.norie-footer-nl-sub {
+  font-size: 0.86rem;
+  color: #fbfbfb;
+  margin-top: 0.35rem;
+  line-height: 1.55;
+}
+
+.norie-footer-nl-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.norie-footer-nl-input {
+  flex: 1 1 13rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  background-color: #131917;
+  border: 1px solid rgba(78, 203, 165, 0.32);
+  color: #f7f5ef;
+  font-size: 0.84rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.norie-footer-nl-input::placeholder {
+  color: rgba(247, 245, 239, 0.45);
+}
+
+.norie-footer-nl-input:focus {
+  border-color: #4ecba5;
+}
+
+.norie-footer-nl-btn {
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  background-color: #187a5a;
+  color: #f7f5ef;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.norie-footer-nl-btn:hover {
+  background-color: #1f936d;
+  transform: translateY(-1px);
+}
+
+/* Main 4-Column Links & Brand Grid */
+.norie-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+}
+
+@media (min-width: 640px) {
+  .norie-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .norie-footer-grid {
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.norie-footer-brand-name {
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  color: #f7f5ef;
+  display: block;
+}
+
+.norie-footer-tagline {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #4ecba5;
+  margin-top: 0.35rem;
+}
+
+.norie-footer-brand-desc {
+  font-size: 0.84rem;
+  color: #ffffff;
+  line-height: 1.6;
+  margin-top: 0.75rem;
+  max-width: 18rem;
+}
+
+.norie-footer-col-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #4ecba5;
+  margin-bottom: 0.9rem;
+}
+
+.norie-footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.norie-footer-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.84rem;
+  color: rgba(247, 245, 239, 0.82);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.norie-footer-link:hover {
+  color: #4ecba5;
+}
+
+/* Bottom Legal & Region Row */
+.norie-footer-bottom {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(78, 203, 165, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: rgba(247, 245, 239, 0.65);
+}
+/* ==========================================================================
+   MOBILE RESPONSIVE REFINEMENTS (SCREENS UNDER 640PX)
+   ========================================================================== */
+@media (max-width: 639px) {
+  .norie-footer {
+    margin-top: 2rem;
+  }
+
+  .norie-footer-inner {
+    padding: 2rem 1.15rem 1.75rem;
+    gap: 2rem;
+  }
+
+  .norie-footer-newsletter {
+    padding: 1.4rem 1.15rem;
+    border-radius: 1.15rem;
+    gap: 1.1rem;
+  }
+
+  .norie-footer-nl-form {
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .norie-footer-nl-input,
+  .norie-footer-nl-btn {
+    width: 100%;
+    flex: none;
+  }
+
+  .norie-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.65rem 1.15rem;
+  }
+
+  /* Brand Identity spans full width across top of the 2-column grid */
+  .norie-footer-grid > div:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(78, 203, 165, 0.14);
+  }
+
+  .norie-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+}

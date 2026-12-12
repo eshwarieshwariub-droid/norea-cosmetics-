@@ -1,0 +1,285 @@
+/* client/src/pages/QuizView.css */
+.norie-quiz-page {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Main Dark Quiz Card */
+.norie-quiz-card {
+  border-radius: 1.75rem;
+  background: linear-gradient(155deg, #101513 0%, #080a09 100%);
+  border: 1px solid rgba(78, 203, 165, 0.32);
+  padding: 2.25rem 2rem;
+  color: #f7f5ef;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 18px 40px rgba(8, 10, 9, 0.16);
+  overflow: hidden;
+}
+
+/* Step & Percentage Header (Brightened for Dark Mode) */
+.norie-quiz-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #78c2d4;
+}
+
+.norie-quiz-percent {
+  color: #4ecba5;
+  font-weight: 800;
+}
+
+.norie-quiz-progress-track {
+  width: 100%;
+  height: 0.35rem;
+  border-radius: 999px;
+  background-color: rgba(247, 245, 239, 0.14);
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.norie-quiz-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #187a5a 0%, #4ecba5 100%);
+  transition: width 0.3s ease;
+}
+
+.norie-quiz-question {
+  font-family: Georgia, serif;
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  color: #f7f5ef;
+  line-height: 1.25;
+}
+
+/* Option Buttons Stack with Clear Hover, Touch & Selected Colors */
+.norie-quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.norie-quiz-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.1rem;
+  background-color: #131917;
+  border: 1.5px solid rgba(78, 203, 165, 0.28);
+  color: #f7f5ef;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.norie-quiz-option:hover,
+.norie-quiz-option:active {
+  background-color: rgba(78, 203, 165, 0.14);
+  border-color: #4ecba5;
+}
+
+.norie-quiz-option.is-selected {
+  background-color: rgba(78, 203, 165, 0.22);
+  border-color: #4ecba5;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px #4ecba5, 0 8px 20px rgba(78, 203, 165, 0.16);
+}
+
+.norie-quiz-check-circle {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(247, 245, 239, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.norie-quiz-option.is-selected .norie-quiz-check-circle {
+  background-color: #4ecba5;
+  border-color: #4ecba5;
+  color: #080a09;
+}
+
+/* Step 6 Dark Input Box (Fixes White-on-White Text) */
+.norie-quiz-input {
+  width: 100%;
+  padding: 0.95rem 1.2rem;
+  border-radius: 1rem;
+  background-color: #131917 !important;
+  border: 1.5px solid rgba(78, 203, 165, 0.4) !important;
+  color: #f7f5ef !important;
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.norie-quiz-input::placeholder {
+  color: rgba(247, 245, 239, 0.45) !important;
+}
+
+.norie-quiz-input:focus {
+  border-color: #4ecba5 !important;
+  box-shadow: 0 0 0 3px rgba(78, 203, 165, 0.18);
+}
+
+/* Footer Navigation Row (Previous & Next) */
+.norie-quiz-footer {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(78, 203, 165, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.norie-quiz-prev-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: 999px;
+  background-color: rgba(247, 245, 239, 0.06);
+  border: 1px solid rgba(247, 245, 239, 0.45);
+  color: #f7f5ef;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.norie-quiz-prev-btn:hover:not(:disabled) {
+  border-color: #4ecba5;
+  color: #4ecba5;
+  background-color: rgba(78, 203, 165, 0.1);
+}
+
+.norie-quiz-prev-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.norie-quiz-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.65rem;
+  border-radius: 999px;
+  border: none;
+  background-color: #187a5a;
+  color: #f7f5ef;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.norie-quiz-next-btn:hover:not(:disabled) {
+  background-color: #1f936d;
+}
+
+.norie-quiz-next-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Results View: Suggested Routine Box (Fixes White-on-White & Clipping) */
+.norie-result-note-box {
+  padding: 0.95rem 1.15rem;
+  border-radius: 1rem;
+  background-color: rgba(120, 194, 212, 0.12);
+  border: 1px solid rgba(120, 194, 212, 0.35);
+  color: #f7f5ef;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  word-wrap: break-word;
+}
+
+.norie-result-routine-box {
+  padding: 1.35rem 1.25rem;
+  border-radius: 1.2rem;
+  background-color: #131917;
+  border: 1px solid rgba(78, 203, 165, 0.35);
+  color: #f7f5ef;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  word-wrap: break-word;
+}
+
+.norie-result-routine-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #4ecba5;
+}
+
+.norie-result-step-text {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #f7f5ef;
+}
+
+.norie-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+/* Mobile Adjustments (< 640px) */
+@media (max-width: 639px) {
+  .norie-quiz-page {
+    padding: 1.15rem 1rem 3rem;
+    gap: 1.25rem;
+  }
+
+  .norie-quiz-card {
+    padding: 1.35rem 1.1rem;
+    border-radius: 1.35rem;
+    gap: 1.15rem;
+  }
+
+  .norie-quiz-option {
+    padding: 0.88rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .norie-quiz-prev-btn,
+  .norie-quiz-next-btn {
+    padding: 0.72rem 1.15rem;
+    font-size: 0.8rem;
+  }
+
+  .norie-result-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .norie-result-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}

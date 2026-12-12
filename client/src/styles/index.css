@@ -1,55 +1,110 @@
+/* client/src/styles/index.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+:root {
+  --norie-page-bg: #f7f5ef;
+  --norie-card-bg: #080a09;
+  --norie-card-inner: #111614;
+  --norie-card-border: rgba(78, 203, 165, 0.25);
+  --norie-mint: #4ecba5;
+  --norie-ivory: #f7f5ef;
+  --norie-aqua: #78c2d4;
+  --norie-emerald: #187a5a;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--norie-page-bg);
+  color: #1f2421;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   GLOBAL KICKER & EYEBROW CONTRAST FIX ON WARM IVORY (#F7F5EF) BACKGROUND
+   ========================================================================== */
+.norie-kicker,
+.norie-learn-eyebrow {
+  color: #263c35 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.16em !important;
+}
+
+/* Keep bright Mint (#4ECBA5) ONLY inside dark #080A09 / #000000 cards */
+.norie-hero-banner .norie-kicker,
+.norie-philosophy-section .norie-kicker,
+.norie-cleansing-section .norie-kicker,
+.norie-trust-section .norie-kicker,
+.norie-quiz-card .norie-kicker,
+.norie-pdp-card .norie-kicker,
+.norie-pdp-kicker {
+  color: #4ecba5 !important;
+}
+
+/* ==========================================================================
+   GLOBAL MOBILE COMPATIBILITY FOR ALL INNER PAGES (< 640PX)
+   ========================================================================== */
+@media (max-width: 639px) {
+  /* Normalize all inner page containers (Ingredients, Learn, Our Story, Contact, Policies) */
+  main > div,
+  section {
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
-  body {
-    background-color: #FAF3EE;
-    color: #241814;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  /* Scale oversized serif page titles cleanly for 360px–430px phones */
+  main h1 {
+    font-size: clamp(1.75rem, 7vw, 2.25rem) !important;
+    line-height: 1.18 !important;
+    word-wrap: break-word;
   }
-}
 
-/* Custom Luxury Glassmorphism & Micro-Interactions */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-}
+  main h2 {
+    font-size: clamp(1.35rem, 5.5vw, 1.75rem) !important;
+    line-height: 1.22 !important;
+  }
 
-.glass-card-hover {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
+  /* Collapse multi-column desktop grids on inner pages to single-column stacks */
+  .norie-ingredients-page-grid,
+  .norie-learn-page-grid,
+  .norie-story-grid,
+  .norie-contact-grid,
+  .norie-policy-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1.15rem !important;
+  }
 
-.glass-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -15px rgba(36, 24, 20, 0.14);
-  border-color: rgba(198, 156, 46, 0.45);
-}
+  /* Prevent horizontal overflow on long URLs, INCI names, or policy tables */
+  main p,
+  main li,
+  main td,
+  main th {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
 
-/* Custom Scrollbar Matching noryāe Packaging */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
+  main table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 
-::-webkit-scrollbar-track {
-  background: #FAF3EE;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #C69C2E;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #8C6239;
+  /* Thumb-friendly inputs & submit buttons on Contact & Newsletter forms */
+  main input[type='text'],
+  main input[type='email'],
+  main input[type='tel'],
+  main select,
+  main textarea {
+    width: 100% !important;
+    font-size: 16px !important; /* Prevents iOS Safari auto-zoom on focus */
+    box-sizing: border-box;
+  }
 }

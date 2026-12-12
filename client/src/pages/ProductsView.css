@@ -1,0 +1,351 @@
+/* client/src/pages/ProductsView.css */
+.norie-shop-page {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* SPLIT TOOLBAR: [ Filter | Sort By: New In ] */
+.norie-toolbar-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.norie-split-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #080a09;
+  border: 1px solid rgba(78, 203, 165, 0.3);
+  box-shadow: 0 10px 26px rgba(8, 10, 9, 0.12);
+}
+
+.norie-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1rem;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(78, 203, 165, 0.22);
+  color: #f7f5ef;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.norie-toolbar-btn:hover {
+  background-color: rgba(78, 203, 165, 0.1);
+}
+
+.norie-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background-color: #4ecba5;
+  color: #080a09;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.norie-toolbar-sort-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.95rem 0.9rem;
+  color: #f7f5ef;
+  font-size: 0.86rem;
+}
+
+.norie-sort-label {
+  color: #78c2d4;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.norie-sort-select {
+  background: transparent;
+  border: none;
+  color: #f7f5ef;
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.norie-sort-select option {
+  background-color: #080a09;
+  color: #f7f5ef;
+}
+
+/* ACTIVE REMOVABLE PILLS ROW */
+.norie-toolbar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.norie-active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.norie-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background-color: #080a09;
+  color: #f7f5ef;
+  border: 1px solid rgba(78, 203, 165, 0.35);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.norie-pill-chip:hover {
+  border-color: #4ecba5;
+  background-color: #121815;
+}
+
+.norie-clear-inline-btn {
+  background: none;
+  border: none;
+  color: #187a5a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  margin-left: 0.25rem;
+}
+
+/* SLIDE-OVER FILTER DRAWER */
+.norie-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(8, 10, 9, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.norie-filter-drawer {
+  width: 100%;
+  max-width: 24rem;
+  height: 100%;
+  background-color: #080a09;
+  color: #f7f5ef;
+  border-left: 1px solid rgba(78, 203, 165, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: -14px 0 38px rgba(0, 0, 0, 0.45);
+  animation: norieDrawerSlideIn 0.24s ease-out;
+}
+
+@keyframes norieDrawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.norie-drawer-header {
+  padding: 1.15rem 1.35rem;
+  border-bottom: 1px solid rgba(78, 203, 165, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.norie-drawer-close-btn {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 245, 239, 0.3);
+  background: transparent;
+  color: #f7f5ef;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.norie-drawer-close-btn:hover {
+  border-color: #4ecba5;
+  color: #4ecba5;
+}
+
+.norie-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 1.35rem 1.5rem;
+}
+
+.norie-accordion-group {
+  border-bottom: 1px solid rgba(78, 203, 165, 0.16);
+  padding: 1rem 0;
+}
+
+.norie-accordion-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.2rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #f7f5ef;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.norie-accordion-list {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.norie-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.86rem;
+  color: rgba(247, 245, 239, 0.9);
+  cursor: pointer;
+}
+
+.norie-checkbox-row input[type='checkbox'] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: #4ecba5;
+  cursor: pointer;
+}
+
+/* DRAWER FOOTER */
+.norie-drawer-footer {
+  padding: 1rem 1.35rem;
+  border-top: 1px solid rgba(78, 203, 165, 0.22);
+  background-color: #0b0e0d;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.norie-drawer-clear-btn {
+  background: none;
+  border: none;
+  color: #78c2d4;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.5rem 0.25rem;
+}
+
+.norie-drawer-clear-btn:hover {
+  color: #f7f5ef;
+  text-decoration: underline;
+}
+
+.norie-drawer-apply-btn {
+  flex: 1;
+  padding: 0.82rem 1.25rem;
+  border-radius: 999px;
+  border: none;
+  background-color: #187a5a;
+  color: #f7f5ef;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.norie-drawer-apply-btn:hover {
+  background-color: #1f936d;
+}
+
+/* EMPTY STATE BUTTON */
+.norie-btn-forest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  background-color: #187a5a;
+  color: #f7f5ef;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+/* PRODUCT GRID */
+.norie-shop-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .norie-shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .norie-shop-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* MOBILE ADJUSTMENTS (< 640PX) */
+@media (max-width: 639px) {
+  .norie-shop-page {
+    padding: 1.15rem 1rem 3rem;
+    gap: 1.35rem;
+  }
+
+  .norie-toolbar-btn,
+  .norie-toolbar-sort-box {
+    padding: 0.82rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .norie-sort-select {
+    font-size: 0.8rem;
+  }
+
+  .norie-filter-drawer {
+    max-width: 88vw;
+  }
+}

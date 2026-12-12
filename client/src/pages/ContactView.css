@@ -1,0 +1,36 @@
+/* client/src/pages/ContactView.css */
+.noryae-contact-page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4.5rem;
+}
+
+.noryae-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .noryae-contact-grid {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.noryae-contact-card {
+  border-radius: 2rem;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(36, 24, 20, 0.1);
+}
+
+.noryae-contact-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(36, 24, 20, 0.15);
+  background: #faf3ee;
+  font-size: 0.82rem;
+  color: #241814;
+}

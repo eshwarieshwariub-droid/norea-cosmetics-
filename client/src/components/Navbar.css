@@ -1,0 +1,214 @@
+/* client/src/components/Navbar.css */
+.norie-announcement {
+  background-color: #03a72722;
+  color: #000000;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 1rem;
+}
+
+.noryae-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(247, 245, 239, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(38, 60, 53, 0.12);
+}
+
+.noryae-header-inner {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  height: 4.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.noryae-brand-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.noryae-brand-title {
+  font-family: Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #000000;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.noryae-nav-desktop {
+  display: none;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+@media (min-width: 1024px) {
+  .noryae-nav-desktop {
+    display: flex;
+  }
+}
+
+.noryae-nav-link {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0.35rem 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #000000;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.noryae-nav-link:hover,
+.noryae-nav-link.active {
+  color: #263c35;
+  font-weight: 600;
+}
+
+.noryae-nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #263c35;
+  border-radius: 999px;
+}
+
+.noryae-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.norie-search-box {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(38, 60, 53, 0.16);
+}
+
+@media (min-width: 640px) {
+  .norie-search-box {
+    display: inline-flex;
+  }
+}
+
+.norie-search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.75rem;
+  color: #1f2421;
+  width: 8.5rem;
+}
+
+.noryae-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(38, 60, 53, 0.16);
+  color: #000000;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.noryae-icon-btn:hover {
+  background: #000000;
+  color: #f7f5ef;
+}
+
+.noryae-bag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: #000000;
+  border: 1px solid #263c35;
+  color: #f7f5ef;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.noryae-bag-badge {
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: #dce5dc;
+  color: #263c35;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.noryae-mobile-toggle {
+  display: inline-flex;
+  padding: 0.45rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(38, 60, 53, 0.16);
+  color: #263c35;
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .noryae-mobile-toggle {
+    display: none;
+  }
+}
+
+.noryae-mobile-menu {
+  padding: 0.85rem 1.25rem 1.25rem;
+  background: #f7f5ef;
+  border-bottom: 1px solid rgba(38, 60, 53, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.noryae-mobile-link {
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.65rem;
+  border: none;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #263c35;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.noryae-mobile-link.active {
+  background: #263c35;
+  color: #f7f5ef;
+}

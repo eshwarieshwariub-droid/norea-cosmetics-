@@ -1,0 +1,1082 @@
+/* client/src/pages/HomeView.css */
+.norie-home {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+/* 01. HERO BANNER — CLEAN FIT & 3-BUTTON ACTION ROW */
+.norie-hero-banner {
+  position: relative;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  min-height: 31rem;
+  padding: 2.75rem 2.25rem;
+  display: flex;
+  align-items: flex-end;
+  background-color: #080a09;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(78, 203, 165, 0.25);
+  box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+  .norie-hero-banner {
+    min-height: 35rem;
+    padding: 3.75rem 4rem;
+  }
+}
+
+.norie-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(8, 10, 9, 0.92) 0%,
+    rgba(8, 10, 9, 0.74) 55%,
+    rgba(8, 10, 9, 0.35) 100%
+  );
+  z-index: 1;
+}
+
+.norie-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 42rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.norie-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #4ecba5;
+}
+
+.norie-hero-h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.15rem, 4.5vw, 3.5rem);
+  line-height: 1.1;
+  color: #f7f5ef;
+}
+
+.norie-hero-sub {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #78c2d4;
+}
+
+.norie-hero-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.norie-hero-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: auto;
+  padding: 0.85rem 1.65rem;
+  border-radius: 999px;
+  border: none;
+  background-color: #187a5a;
+  color: #f7f5ef;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.norie-hero-primary-btn:hover {
+  background-color: #136349;
+  transform: translateY(-1px);
+}
+
+/* Shining Highlight Button: "Meet our First New Cleanser" */
+.norie-hero-shine-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: auto;
+  padding: 0.82rem 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4ecba5 0%, #78c2d4 100%);
+  color: #080a09;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(247, 245, 239, 0.7);
+  box-shadow: 0 0 24px rgba(78, 203, 165, 0.5);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.norie-hero-shine-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 100%
+  );
+  animation: norieButtonShine 2.8s infinite;
+}
+
+@keyframes norieButtonShine {
+  0% {
+    left: -120%;
+  }
+  45%,
+  100% {
+    left: 150%;
+  }
+}
+
+.norie-hero-shine-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 32px rgba(78, 203, 165, 0.75);
+}
+
+.norie-hero-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  background: transparent;
+  border: 1px solid rgba(247, 245, 239, 0.45);
+  color: #f7f5ef;
+  padding: 0.82rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.norie-hero-secondary-link:hover {
+  background-color: #f7f5ef;
+  color: #080a09;
+}
+
+/* 02. BRAND PHILOSOPHY */
+.norie-philosophy-section {
+  border-radius: 1.75rem;
+  background-color: #000000;
+  border: 1px solid rgba(95, 181, 154, 0.22);
+  padding: 2.5rem 1.75rem;
+  color: #f9f9f9;
+}
+
+@media (min-width: 1024px) {
+  .norie-philosophy-section {
+    padding: 3.5rem 4rem;
+  }
+}
+
+.norie-philosophy-header {
+  max-width: 40rem;
+}
+
+.norie-philosophy-kicker {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #36e5aa;
+}
+
+.norie-philosophy-title {
+  font-family: Georgia, serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  color: #ffffff;
+  margin-top: 0.35rem;
+  line-height: 1.18;
+}
+
+.norie-philosophy-intro {
+  font-size: 0.95rem;
+  color: #ffffff;
+  line-height: 1.65;
+  margin-top: 0.85rem;
+}
+
+.norie-philosophy-grid {
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(254, 255, 255, 0.25);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .norie-philosophy-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.25rem;
+  }
+}
+
+.norie-pillar-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #36e5aa;
+  margin-bottom: 0.35rem;
+}
+
+.norie-pillar-block h3 {
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  color: #ffffff;
+}
+
+.norie-pillar-block p {
+  font-size: 0.86rem;
+  color: #ffffff;
+  line-height: 1.6;
+  margin-top: 0.4rem;
+}
+
+/* SHARED HEADINGS */
+.norie-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #187a5a;
+}
+
+.norie-h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  color: #1f2421;
+  margin-top: 0.25rem;
+}
+
+/* 03. EXPLORE SKINCARE YOUR WAY */
+.norie-explore-section {
+  position: relative;
+}
+
+.norie-routes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .norie-routes-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.norie-route-card {
+  position: relative;
+  border-radius: 1.5rem;
+  background: linear-gradient(165deg, #101513 0%, #080a09 100%);
+  border: 1px solid rgba(78, 203, 165, 0.28);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(8, 10, 9, 0.14);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.norie-route-card:hover {
+  transform: translateY(-5px);
+  border-color: #4ecba5;
+  box-shadow: 0 20px 42px rgba(24, 122, 90, 0.24);
+}
+
+.norie-route-media {
+  position: relative;
+  border-radius: 1.05rem;
+  overflow: hidden;
+  height: 12rem;
+  background: #141b18;
+}
+
+.norie-route-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.norie-route-card:hover .norie-route-thumb {
+  transform: scale(1.06);
+}
+
+.norie-route-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(8, 10, 9, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(78, 203, 165, 0.4);
+  color: #4ecba5;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.norie-route-body {
+  padding: 0 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.norie-route-title {
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  color: #f7f5ef;
+  line-height: 1.25;
+}
+
+.norie-route-desc {
+  font-size: 0.82rem;
+  color: #78c2d4;
+  line-height: 1.6;
+}
+
+.norie-route-cta {
+  margin: 0 0.35rem 0.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(78, 203, 165, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4ecba5;
+  transition: color 0.2s ease;
+}
+
+.norie-route-card:hover .norie-route-cta {
+  color: #f7f5ef;
+}
+
+/* 04. FEATURED PRODUCT — BALANCED TWO-COLUMN SHOWCASE */
+.norie-featured-showcase {
+  margin-top: 1.75rem;
+  border-radius: 1.75rem;
+  background: linear-gradient(155deg, #0e1311 0%, #080a09 100%);
+  border: 1px solid rgba(78, 203, 165, 0.28);
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  box-shadow: 0 18px 40px rgba(8, 10, 9, 0.14);
+}
+
+@media (min-width: 1024px) {
+  .norie-featured-showcase {
+    grid-template-columns: 6fr 6fr;
+    padding: 2.5rem;
+    gap: 3rem;
+  }
+}
+
+.norie-featured-visual {
+  position: relative;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  background: #141a17;
+  aspect-ratio: 4 / 4.2;
+}
+
+.norie-featured-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.norie-featured-pill-top {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(8, 10, 9, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(78, 203, 165, 0.45);
+  color: #4ecba5;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.norie-featured-ing-bar {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.norie-featured-ing-chip {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(8, 10, 9, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(247, 245, 239, 0.25);
+  color: #f7f5ef;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.norie-featured-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 0.25rem;
+}
+
+.norie-featured-title {
+  font-family: Georgia, serif;
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  color: #f7f5ef;
+  line-height: 1.15;
+}
+
+.norie-featured-summary {
+  font-size: 0.95rem;
+  color: #f9f9f9;
+  line-height: 1.68;
+}
+
+.norie-featured-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(78, 203, 165, 0.18);
+  border-bottom: 1px solid rgba(78, 203, 165, 0.18);
+}
+
+.norie-spec-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #4ecba5;
+}
+
+.norie-spec-value {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f7f5ef;
+  margin-top: 0.2rem;
+}
+
+.norie-featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.35rem;
+}
+
+/* 05. ROUTINE FINDER BANNER */
+.norie-quiz-banner {
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, #101513 0%, #080a09 100%);
+  border: 1px solid rgba(78, 203, 165, 0.28);
+  padding: 2.5rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  box-shadow: 0 16px 36px rgba(8, 10, 9, 0.14);
+}
+
+@media (min-width: 768px) {
+  .norie-quiz-banner {
+    padding: 3rem 3.5rem;
+  }
+}
+
+/* 06. INGREDIENT TRANSPARENCY — THREE COMPACT VISUAL CARDS */
+.norie-ingredients-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.norie-ingredients-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+@media (min-width: 768px) {
+  .norie-ingredients-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.norie-ing-visual-card {
+  border-radius: 1.45rem;
+  background: linear-gradient(165deg, #101513 0%, #080a09 100%);
+  border: 1px solid rgba(78, 203, 165, 0.25);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  box-shadow: 0 14px 30px rgba(8, 10, 9, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.norie-ing-visual-card:hover {
+  transform: translateY(-4px);
+  border-color: #4ecba5;
+}
+
+.norie-ing-photo-wrap {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  height: 11.5rem;
+  background: #141b18;
+}
+
+.norie-ing-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.norie-ing-visual-card:hover .norie-ing-photo-wrap img {
+  transform: scale(1.05);
+}
+
+.norie-ing-num-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(8, 10, 9, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(78, 203, 165, 0.4);
+  color: #4ecba5;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.norie-ing-card-body {
+  padding: 0 0.25rem;
+}
+
+.norie-ing-card-title {
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  color: #c4f2d9;
+  line-height: 1.2;
+}
+
+.norie-ing-card-desc {
+  font-size: 0.86rem;
+  color: #f3f3f4;
+  line-height: 1.6;
+  margin-top: 0.45rem;
+}
+
+.norie-ing-card-footer {
+  margin: 0 0.25rem 0.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(78, 203, 165, 0.16);
+}
+
+/* 07. AM & PM CLEANSING GUIDE */
+.norie-cleansing-section {
+  border-radius: 1.75rem;
+  background-color: #080a09;
+  border: 1px solid rgba(78, 203, 165, 0.25);
+  padding: 2.5rem 1.75rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .norie-cleansing-section {
+    padding: 3.5rem 4rem;
+  }
+}
+
+.norie-cleansing-section .norie-philosophy-kicker {
+  color: #4ecba5;
+}
+
+.norie-cleansing-section .norie-philosophy-title {
+  color: #f7f5ef;
+}
+
+.norie-cleansing-section .norie-philosophy-intro {
+  color: #ffffff;
+}
+
+.norie-cleansing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+@media (min-width: 768px) {
+  .norie-cleansing-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.norie-step-card {
+  border-radius: 1.25rem;
+  background-color: #f7f5ef;
+  border: 1px solid rgba(38, 60, 53, 0.14);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.norie-step-photo {
+  position: relative;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  height: 11rem;
+  background: #e2dcd0;
+}
+
+.norie-step-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.norie-step-badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background-color: #187a5a;
+  color: #f7f5ef;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.norie-step-body {
+  padding: 0 0.25rem 0.25rem;
+}
+
+.norie-step-title {
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  color: #000000;
+}
+
+.norie-step-desc {
+  font-size: 0.86rem;
+  color: #35423c;
+  line-height: 1.55;
+  margin-top: 0.3rem;
+}
+
+.norie-cleansing-note {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(78, 203, 165, 0.2);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #f7f5ef;
+}
+
+/* 08. TRUST & BRAND COMMITMENT — FOUR INFORMATION BLOCKS */
+.norie-trust-section {
+  border-radius: 1.75rem;
+  background-color: #000000;
+  border: 1px solid rgba(78, 203, 165, 0.25);
+  padding: 2.5rem 1.75rem;
+  color: #f7f5ef;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .norie-trust-section {
+    padding: 3.25rem 4rem;
+  }
+}
+
+.norie-trust-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.norie-trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .norie-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .norie-trust-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.norie-trust-card {
+  border-radius: 1.15rem;
+  background-color: #f7f5ef;
+  border: 1px solid rgba(38, 60, 53, 0.14);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.norie-trust-icon {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.65rem;
+  background-color: rgba(24, 122, 90, 0.12);
+  color: #187a5a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.norie-trust-topic {
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  color: #1f2421;
+  margin-top: 0.25rem;
+}
+
+.norie-trust-desc {
+  font-size: 0.84rem;
+  color: #35423c;
+  line-height: 1.55;
+}
+
+/* 09. FINAL CALL TO ACTION — DARK BRAND STATEMENT */
+.norie-final-cta {
+  border-radius: 1.75rem;
+  background: linear-gradient(150deg, #101513 0%, #080a09 100%);
+  border: 1px solid rgba(78, 203, 165, 0.28);
+  padding: 3rem 1.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  box-shadow: 0 18px 42px rgba(8, 10, 9, 0.16);
+}
+
+@media (min-width: 1024px) {
+  .norie-final-cta {
+    padding: 4.25rem 4rem;
+  }
+}
+
+.norie-final-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #4ecba5;
+}
+
+.norie-final-title {
+  font-family: Georgia, serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  color: #f7f5ef;
+  line-height: 1.15;
+  max-width: 36rem;
+}
+
+.norie-final-sub {
+  font-size: 0.96rem;
+  color: #ffffff;
+  line-height: 1.65;
+  max-width: 34rem;
+}
+
+.norie-final-actions {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.norie-final-channel {
+  margin-top: 0.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(78, 203, 165, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.78rem;
+  color: #f7f5ef;
+}
+
+.norie-final-amazon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #4ecba5;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.norie-final-amazon-link:hover {
+  color: #f7f5ef;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE REFINEMENTS (SCREENS UNDER 640PX)
+   ========================================================================== */
+@media (max-width: 639px) {
+  .norie-home {
+    gap: 2.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  /* 01. Hero Banner — Mobile Fit & Stacked Buttons */
+  .norie-hero-banner {
+    min-height: auto;
+    height: auto;
+    padding: 1.75rem 1.2rem;
+    border-radius: 1.35rem;
+    background-size: cover;
+    background-position: 68% center;
+    align-items: flex-end;
+  }
+
+  .norie-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 10, 9, 0.55) 0%,
+      rgba(8, 10, 9, 0.82) 48%,
+      rgba(8, 10, 9, 0.96) 100%
+    );
+  }
+
+  .norie-hero-content {
+    max-width: 100%;
+    gap: 0.75rem;
+  }
+
+  .norie-hero-h1 {
+    font-size: 1.85rem;
+    line-height: 1.18;
+    word-wrap: break-word;
+  }
+
+  .norie-hero-sub {
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .norie-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.6rem;
+  }
+
+  .norie-hero-primary-btn,
+  .norie-hero-secondary-link,
+  .norie-hero-shine-btn {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* 02. Brand Philosophy */
+  .norie-philosophy-section {
+    padding: 1.75rem 1.25rem;
+    border-radius: 1.35rem;
+    gap: 1.35rem;
+  }
+
+  .norie-philosophy-grid {
+    gap: 1.1rem;
+  }
+
+  /* 03, 06 & 07. Horizontal Snap-Scroll Carousels for 3-Card Rows */
+  .norie-routes-grid,
+  .norie-ingredients-grid,
+  .norie-cleansing-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.95rem;
+    padding-bottom: 0.4rem;
+    margin-right: -0.5rem;
+    scrollbar-width: none;
+  }
+
+  .norie-routes-grid::-webkit-scrollbar,
+  .norie-ingredients-grid::-webkit-scrollbar,
+  .norie-cleansing-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .norie-route-card,
+  .norie-ing-visual-card,
+  .norie-step-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+
+  .norie-route-media,
+  .norie-ing-photo-wrap,
+  .norie-step-photo {
+    height: 9rem;
+  }
+
+  /* 04. Featured Cleanser Showcase */
+  .norie-featured-showcase {
+    padding: 1.15rem;
+    border-radius: 1.35rem;
+    gap: 1.35rem;
+  }
+
+  .norie-featured-visual {
+    aspect-ratio: 4 / 3;
+    border-radius: 1rem;
+  }
+
+  .norie-featured-title {
+    font-size: 1.65rem;
+  }
+
+  .norie-featured-specs {
+    gap: 0.5rem;
+    padding: 0.8rem 0;
+  }
+
+  .norie-spec-value {
+    font-size: 0.8rem;
+  }
+
+  .norie-featured-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  /* 05. Routine Finder Banner */
+  .norie-quiz-banner {
+    padding: 1.75rem 1.25rem;
+    border-radius: 1.35rem;
+    gap: 1.25rem;
+  }
+
+  .norie-quiz-banner > div:last-child {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  /* 07. Cleansing Guide Section Container */
+  .norie-cleansing-section {
+    padding: 1.75rem 1.25rem;
+    border-radius: 1.35rem;
+    gap: 1.35rem;
+  }
+
+  /* 08. Trust & Brand Commitment — Compact 2-Column Grid */
+  .norie-trust-section {
+    padding: 1.75rem 1.25rem;
+    border-radius: 1.35rem;
+    gap: 1.35rem;
+  }
+
+  .norie-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .norie-trust-card {
+    padding: 0.95rem;
+    border-radius: 0.95rem;
+  }
+
+  .norie-trust-topic {
+    font-size: 1rem;
+  }
+
+  .norie-trust-desc {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  /* 09. Final CTA */
+  .norie-final-cta {
+    padding: 2.25rem 1.25rem;
+    border-radius: 1.35rem;
+  }
+
+  .norie-final-actions {
+    width: 100%;
+  }
+}

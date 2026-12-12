@@ -1,0 +1,28 @@
+/* client/src/pages/AboutView.css */
+.noryae-about-page {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.noryae-about-card {
+  border-radius: 1.5rem;
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid rgba(38, 60, 53, 0.12);
+}
+
+@media (min-width: 768px) {
+  .noryae-about-card {
+    padding: 2.75rem;
+  }
+}
+
+.noryae-about-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+}

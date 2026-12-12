@@ -1,0 +1,388 @@
+/* client/src/pages/ProductDetailView.css */
+
+.norie-pdp-back {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  align-self: flex-start;
+  background: none !important;
+  border: none !important;
+  color: #187a5a !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.norie-pdp-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Gallery Card & Pure-White Media Stage */
+.norie-pdp-gallery {
+  border-radius: 1.5rem !important;
+  overflow: hidden !important;
+  background: linear-gradient(155deg, #101513 0%, #080a09 100%) !important;
+  border: 1px solid rgba(78, 203, 165, 0.3) !important;
+  padding: 0.9rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.85rem !important;
+  box-shadow: 0 18px 40px rgba(8, 10, 9, 0.14);
+}
+
+.norie-pdp-stage {
+  border-radius: 1.15rem !important;
+  overflow: hidden !important;
+  background-color: #ffffff !important;
+  border: 1px solid rgba(78, 203, 165, 0.22) !important;
+  aspect-ratio: 4 / 4.2 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.85rem !important;
+}
+
+.norie-pdp-stage img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* Single-Row Scrollable Thumbnail Tabs (All 5 Pills Stay on One Line) */
+.norie-pdp-thumbs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  gap: 0.45rem !important;
+  padding: 0.15rem 0.1rem !important;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.norie-pdp-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.norie-pdp-thumb {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 0.45rem 0.85rem !important;
+  border-radius: 999px !important;
+  background-color: #131917 !important;
+  border: 1px solid rgba(78, 203, 165, 0.3) !important;
+  color: #f7f5ef !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.norie-pdp-thumb.active,
+.norie-pdp-thumb:hover {
+  background-color: #187a5a !important;
+  border-color: #4ecba5 !important;
+  color: #f7f5ef !important;
+}
+/* Top Gallery + Buy Box Grid */
+.norie-pdp-top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .norie-pdp-top-grid {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 2.25rem;
+  }
+}
+
+.norie-pdp-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.norie-pdp-stage {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background-color: #101513;
+  border: 1px solid rgba(78, 203, 165, 0.28);
+  aspect-ratio: 4 / 4.2;
+}
+
+.norie-pdp-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.norie-pdp-thumb {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background-color: #080a09;
+  border: 1px solid rgba(78, 203, 165, 0.28);
+  color: #f7f5ef;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.norie-pdp-thumb.active,
+.norie-pdp-thumb:hover {
+  background-color: #187a5a;
+  border-color: #4ecba5;
+  color: #f7f5ef;
+}
+
+/* Dark Obsidian Buy Box */
+.norie-pdp-buybox {
+  border-radius: 1.75rem;
+  background: linear-gradient(155deg, #101513 0%, #080a09 100%);
+  border: 1px solid rgba(78, 203, 165, 0.28);
+  padding: 2rem 1.75rem;
+  color: #f7f5ef;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: 0 18px 40px rgba(8, 10, 9, 0.14);
+}
+
+/* Pincode Box (Responsive on Mobile & Desktop) */
+.norie-pincode-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1.15rem;
+  background-color: #131917;
+  border: 1px solid rgba(78, 203, 165, 0.28);
+}
+
+.norie-pincode-input-wrap {
+  flex: 1 1 11rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #080a09;
+  border: 1px solid rgba(78, 203, 165, 0.32);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.norie-pincode-input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: #f7f5ef;
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.norie-pincode-input::placeholder {
+  color: rgba(247, 245, 239, 0.45);
+}
+
+.norie-pincode-btn {
+  padding: 0.58rem 1.1rem;
+  border-radius: 0.75rem;
+  border: none;
+  background-color: #187a5a;
+  color: #f7f5ef;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.norie-pincode-btn:hover {
+  background-color: #1f936d;
+}
+
+/* Primary Buy Buttons */
+.norie-pdp-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.norie-pdp-bag-btn {
+  flex: 1 1 12rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  border: none;
+  background-color: #187a5a;
+  color: #f7f5ef;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.norie-pdp-bag-btn:hover {
+  background-color: #1f936d;
+}
+
+.norie-pdp-amazon-btn {
+  flex: 1 1 11rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  background-color: rgba(78, 203, 165, 0.08);
+  border: 1px solid rgba(78, 203, 165, 0.45);
+  color: #f7f5ef;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.norie-pdp-amazon-btn:hover {
+  background-color: rgba(78, 203, 165, 0.18);
+  border-color: #4ecba5;
+}
+
+/* Below the Fold Evidence Sections */
+.norie-pdp-sections {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .norie-pdp-sections {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.norie-pdp-card {
+  border-radius: 1.65rem;
+  background: linear-gradient(155deg, #101513 0%, #080a09 100%);
+  border: 1px solid rgba(78, 203, 165, 0.28);
+  padding: 1.75rem 1.5rem;
+  color: #f7f5ef;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: auto;
+  overflow: visible;
+}
+
+.norie-pdp-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #4ecba5;
+}
+
+.norie-pdp-subcard {
+  padding: 0.95rem 1.05rem;
+  border-radius: 1rem;
+  background-color: #131917;
+  border: 1px solid rgba(120, 194, 212, 0.28);
+  font-size: 0.84rem;
+  color: #f7f5ef;
+  line-height: 1.55;
+}
+
+.norie-pdp-subcard.is-mint {
+  border-color: rgba(78, 203, 165, 0.35);
+  background-color: rgba(78, 203, 165, 0.08);
+}
+
+.norie-pdp-ing-box {
+  padding: 0.95rem 1rem;
+  border-radius: 1rem;
+  background-color: #131917;
+  border: 1px solid rgba(78, 203, 165, 0.28);
+}
+
+.norie-pdp-safety-box {
+  padding: 1.05rem 1.15rem;
+  border-radius: 1.1rem;
+  background-color: #131917;
+  border: 1px solid rgba(120, 194, 212, 0.35);
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+/* Sticky Mobile Add to Bag Bar */
+.norie-sticky-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .norie-pdp {
+    padding: 1.15rem 1rem 5.5rem;
+    gap: 1.35rem;
+  }
+
+  .norie-pdp-buybox,
+  .norie-pdp-card {
+    padding: 1.35rem 1.15rem;
+    border-radius: 1.35rem;
+  }
+
+  .norie-pincode-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .norie-pincode-input-wrap {
+    flex: none;
+    width: 100%;
+  }
+
+  .norie-pincode-btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.68rem 1rem;
+  }
+
+  .norie-pdp-cta-row {
+    flex-direction: column;
+  }
+
+  .norie-pdp-bag-btn,
+  .norie-pdp-amazon-btn {
+    flex: none;
+    width: 100%;
+  }
+
+  .norie-sticky-mobile-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background-color: #080a09;
+    border-top: 1px solid rgba(78, 203, 165, 0.3);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+}

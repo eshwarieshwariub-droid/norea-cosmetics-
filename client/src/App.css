@@ -1,0 +1,182 @@
+/* client/src/App.css */
+:root {
+  --norie-page-bg: #f7f5ef;
+  --norie-card-bg: #080a09;
+  --norie-card-inner: #f1ebd7;
+  --norie-card-border: rgba(78, 203, 165, 0.22);
+
+  --norie-mint: #4ecba5;      /* Eyebrows, kickers, prices, active tags */
+  --norie-ivory: #f7f5ef;     /* Main serif headings on black cards */
+  --norie-aqua: #000000;      /* Body descriptions & subtitles on black cards */
+  --norie-emerald: #d0f1e6;   /* Primary buttons */
+  --norie-emerald-hover: #0f533e;
+}
+
+.noryae-app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--norie-page-bg);
+  color: #1f2421;
+  overflow-x: hidden;
+}
+
+.noryae-app-main {
+  flex: 1;
+}
+
+/* Global Dark Card Utility */
+.norie-dark-surface {
+  background-color: var(--norie-card-bg) !important;
+  border: 1px solid var(--norie-card-border) !important;
+  color: var(--norie-aqua) !important;
+}
+
+.norie-dark-surface .norie-kicker {
+  color: var(--norie-mint) !important;
+}
+
+.norie-dark-surface h1,
+.norie-dark-surface h2,
+.norie-dark-surface h3 {
+  color: var(--norie-ivory) !important;
+}
+
+.norie-dark-surface p,
+.norie-dark-surface li,
+.norie-dark-surface span {
+  color: var(--norie-aqua);
+}
+/* Global Obsidian Black Card & Neon-Botanical Typography System */
+.norie-hero,
+.norie-route-card,
+.norie-pcard,
+.norie-quiz-banner,
+.norie-surface-box,
+.norie-article-card,
+.norie-filter-bar,
+.norie-pdp-gallery,
+.norie-pdp-buybox,
+.norie-pdp-card,
+.norie-quiz-card,
+.norie-ing-card,
+.norie-learn-full-card,
+.noryae-about-card,
+.noryae-contact-card {
+  background-color: #080a09 !important;
+  border: 1px solid rgba(78, 203, 165, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* Kickers, Eyebrows & Labels -> Mint (#4ECBA5) */
+.norie-kicker,
+.norie-hero-trust-line,
+.norie-pcard-stock {
+  color: #07fdb3 !important;
+}
+
+/* Main Headings & Product Titles -> Warm Ivory (#F7F5EF) */
+.norie-hero-h1,
+.norie-pcard-title,
+.norie-route-card h3,
+.norie-quiz-banner h2,
+.norie-surface-box h2,
+.norie-article-card h3,
+.norie-pdp-buybox h1,
+.norie-pdp-card h2,
+.norie-quiz-card h2,
+.norie-ing-card h2,
+.norie-learn-full-card h2,
+.noryae-about-card h1,
+.noryae-about-card h2,
+.noryae-contact-card h1,
+.noryae-contact-card h2 {
+  color: #f7f5ef !important;
+}
+
+/* Body Descriptions, Paragraphs & Lists -> Luminous Aqua (#78C2D4) */
+.norie-hero-sub,
+.norie-route-card p,
+.norie-pcard-meta,
+.norie-pcard-desc,
+.norie-quiz-banner p,
+.norie-surface-box p,
+.norie-article-card p,
+.norie-pdp-buybox p,
+.norie-pdp-card p,
+.norie-pdp-card li,
+.norie-quiz-card p,
+.norie-ing-card p,
+.norie-learn-full-card p,
+.norie-learn-full-card li,
+.noryae-about-card p,
+.noryae-contact-card p {
+  color: #ffffff !important;
+}
+
+/* Inner Sub-Boxes (Ingredients, Routine Steps, Suitability) */
+.norie-ing-item,
+.norie-pincode-box {
+  background-color: rgba(227, 245, 238, 0.862) !important;
+  border: 1px solid rgba(78, 203, 165, 0.18) !important;
+}
+
+/* Price & Action Links inside Dark Cards */
+.norie-pcard-price {
+  color: #00ffb3 !important;
+}
+
+.norie-route-card > span,
+.norie-surface-box button,
+.norie-article-card button,
+.norie-ing-card button,
+.norie-learn-full-card button {
+  color: #4ecba5 !important;
+}
+
+/* Primary Emerald Buttons (#187A5A) & Secondary Ivory Buttons (#F7F5EF) */
+.norie-btn-forest,
+.norie-pcard-add {
+  background-color: #187a5a !important;
+  border-color: #187a5a !important;
+  color: #f7f5ef !important;
+}
+
+.norie-btn-forest:hover,
+.norie-pcard-add:hover {
+  background-color: #136349 !important;
+}
+
+.norie-btn-outline {
+  background-color: #f7f5ef !important;
+  border-color: #f7f5ef !important;
+  color: #080a09 !important;
+}
+/* Make article category & read-time labels bright Mint on dark cards */
+.norie-article-card span,
+.norie-learn-full-card span {
+  color: #4ecba5 !important;
+}
+/* Bright Mint kicker inside Quiz Banner */
+.norie-quiz-banner > div > span {
+  color: #4ecba5 !important;
+}/* Dark inner boxes inside cards (Ingredients & Routine Steps) */
+.norie-ing-item,
+.norie-surface-box .space-y-2\.5 > div,
+.norie-surface-box ol > li {
+  background-color: #111614 !important;
+  border: 1px solid rgba(78, 203, 165, 0.22) !important;
+}
+
+/* Ingredient title inside inner box -> Bright Mint */
+.norie-ing-item p:first-child,
+.norie-surface-box .space-y-2\.5 > div p:first-child {
+  color: #4ecba5 !important;
+}
+
+/* Ingredient description & routine step text -> Luminous Aqua */
+.norie-ing-item p:last-child,
+.norie-surface-box .space-y-2\.5 > div p:last-child,
+.norie-surface-box ol > li span:last-child {
+  color: #fdfdfd !important;
+}

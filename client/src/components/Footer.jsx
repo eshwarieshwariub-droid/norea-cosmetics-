@@ -1,64 +1,213 @@
-import { ArrowUpRight, Instagram, Sparkles, MessageCircleQuestion } from 'lucide-react';
-import { PRODUCT_DATA } from '../data/mockData';
+// client/src/components/Footer.jsx
+import { useState } from 'react';
+import { BRAND_DATA, PRODUCTS } from '../data/mockData';
+import './Footer.css';
 
-export default function Footer() {
+export default function Footer({ onNavigate, onSelectProduct }) {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const featuredCleanser = PRODUCTS[0];
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
   return (
-    <footer className="pt-8 pb-14 px-4 sm:px-6 max-w-6xl mx-auto w-full">
-      {/* New Launch Conversion Banner */}
-      <div className="rounded-[2.25rem] bg-[#241814] text-[#FAF3EE] p-8 sm:p-12 text-center relative overflow-hidden">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-[#E8C872] text-[11px] font-bold uppercase tracking-[0.2em] mb-4">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Newly Launched • Direct Official Channels</span>
+    <footer className="norie-footer">
+      <div className="norie-footer-inner">
+        {/* NEWSLETTER */}
+        <div className="norie-footer-newsletter">
+          <div className="max-w-lg">
+            <span className="norie-footer-kicker">NEWSLETTER</span>
+            <h3 className="norie-footer-nl-title">A little care, straight to your inbox.</h3>
+            <p className="norie-footer-nl-sub">
+              Get skincare tips, ingredient insights and updates from Noryae.
+            </p>
+          </div>
+
+          {subscribed ? (
+            <p className="text-xs font-semibold text-[#4ECBA5]">
+              Thank you for subscribing to Noryae updates.
+            </p>
+          ) : (
+            <form onSubmit={handleSubscribe} className="norie-footer-nl-form">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email address"
+                aria-label="Email address"
+                className="norie-footer-nl-input"
+              />
+              <button type="submit" className="norie-footer-nl-btn">
+                Subscribe
+              </button>
+            </form>
+          )}
         </div>
 
-        <h2 className="font-serif text-3xl sm:text-5xl leading-tight max-w-2xl mx-auto">
-          Start your barrier-first ritual today.
-        </h2>
-        <p className="text-xs sm:text-sm text-[#D9C7BC] max-w-lg mx-auto mt-3 leading-relaxed">
-          Available now on Amazon India ({PRODUCT_DATA.volume} • {PRODUCT_DATA.price}). Have a question about the formula or your skin type? Ask directly on our Amazon listing or connect with us on Instagram.
-        </p>
+        {/* MAIN COLUMNS */}
+        <div className="norie-footer-grid">
+          {/* BRAND IDENTITY */}
+          <div>
+            <span className="norie-footer-brand-name">NORYAE</span>
+            <span className="norie-footer-tagline">Beauty. Balance. You.</span>
+            <p className="norie-footer-brand-desc">
+              Simple skincare. Thoughtful everyday care.
+            </p>
+          </div>
 
-        <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 mt-7">
-          <a
-            href={PRODUCT_DATA.amazonUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#E8C872] hover:bg-[#F0D486] text-[#241814] px-7 py-3.5 text-xs sm:text-sm font-bold tracking-wide transition-transform hover:scale-[1.03]"
-          >
-            <span>Order on Amazon ({PRODUCT_DATA.price})</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
+          {/* EXPLORE */}
+          <div>
+            <h4 className="norie-footer-col-title">EXPLORE</h4>
+            <ul className="norie-footer-list">
+              <li>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSelectProduct ? onSelectProduct(featuredCleanser) : onNavigate('shop')
+                  }
+                  className="norie-footer-link"
+                >
+                  Discover our cleanser
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('ingredients')}
+                  className="norie-footer-link"
+                >
+                  Ingredients
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('learn')}
+                  className="norie-footer-link"
+                >
+                  Skincare guides
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('quiz')}
+                  className="norie-footer-link"
+                >
+                  Find your routine
+                </button>
+              </li>
+            </ul>
+          </div>
 
-          <a
-            href={PRODUCT_DATA.amazonQuestionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[#FAF3EE] px-6 py-3.5 text-xs sm:text-sm font-medium transition-all"
-          >
-            <MessageCircleQuestion className="w-4 h-4 text-[#E8C872]" />
-            <span>Product Questions? Ask on Amazon</span>
-          </a>
+          {/* ABOUT NORYAE */}
+          <div>
+            <h4 className="norie-footer-col-title">ABOUT NORYAE</h4>
+            <ul className="norie-footer-list">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('about')}
+                  className="norie-footer-link"
+                >
+                  Our philosophy
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('about')}
+                  className="norie-footer-link"
+                >
+                  Our story
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="norie-footer-link"
+                >
+                  Contact us
+                </button>
+              </li>
+              <li>
+                <a
+                  href={BRAND_DATA.instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="norie-footer-link"
+                >
+                  Follow us on Instagram
+                </a>
+              </li>
+            </ul>
+          </div>
 
-          <a
-            href={PRODUCT_DATA.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[#FAF3EE] px-6 py-3.5 text-xs sm:text-sm font-medium transition-all"
-          >
-            <Instagram className="w-4 h-4 text-[#E8C872]" />
-            <span>Follow @noryaecosmetics</span>
-          </a>
+          {/* CUSTOMER CARE */}
+          <div>
+            <h4 className="norie-footer-col-title">CUSTOMER CARE</h4>
+            <ul className="norie-footer-list">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('shipping')}
+                  className="norie-footer-link"
+                >
+                  Shipping information
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('shipping')}
+                  className="norie-footer-link"
+                >
+                  Returns &amp; refunds
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('faq')}
+                  className="norie-footer-link"
+                >
+                  FAQs
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('privacy')}
+                  className="norie-footer-link"
+                >
+                  Privacy policy
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('terms')}
+                  className="norie-footer-link"
+                >
+                  Terms &amp; conditions
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
 
-      {/* Bottom Legal & Packaging Info */}
-      <div className="mt-8 pt-6 border-t border-[#241814]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B5850]">
-        <div>
-          <span className="font-serif text-lg text-[#241814] mr-2">{PRODUCT_DATA.brand}</span>
-          <span>• {PRODUCT_DATA.tagline}</span>
-        </div>
-        <div className="text-center sm:text-right">
-          Net Content: {PRODUCT_DATA.volume} • MRP: {PRODUCT_DATA.price} (Incl. of all taxes) • Made in India
+        {/* BOTTOM COPYRIGHT & REGION */}
+        <div className="norie-footer-bottom">
+          <span>© 2026 Noryae. All rights reserved.</span>
+          <span>India | INR</span>
         </div>
       </div>
     </footer>
